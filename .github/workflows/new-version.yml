@@ -1,0 +1,39 @@
+# Brings Hound's newest version here by itself. Hound's own workflow couldn't write into this repo without a key that
+# somebody has to keep, so this one looks once a day. Whoever doesn't want to wait starts it by hand.
+name: New version
+
+on:
+  schedule:
+    - cron: "41 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: new-version-${{ github.ref }}
+
+jobs:
+  fetch:
+    name: Fetch
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: gh release download --repo bloody-productive/bloody-productive --pattern hound.rb --clobber
+      # Takes only what Hound's own workflow has built and signed on its main branch.
+      - run: >-
+          gh attestation verify hound.rb --repo bloody-productive/bloody-productive
+          --signer-workflow bloody-productive/bloody-productive/.github/workflows/hound-release.yml
+          --source-ref refs/heads/main
+      # Fails if there's a new version, and then the last two steps run.
+      - id: same
+        run: git diff --exit-code
+        continue-on-error: true
+      - run: >-
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com"
+          commit --all --message "Take Hound's newest version from its release"
+        if: steps.same.outcome == 'failure'
+      - run: git push
+        if: steps.same.outcome == 'failure'
