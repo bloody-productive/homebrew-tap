@@ -1,7 +1,7 @@
-class Hound < Formula (an older one, to try the workflow)
+class Hound < Formula
   desc "Intends to become the standard filesystem maintenance tool for autonomous agents"
   homepage "https://github.com/bloody-productive/bloody-productive/blob/main/Hound.md"
-
+  version "0.1.0"
   license "MIT"
 
   on_macos do
