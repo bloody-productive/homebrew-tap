@@ -9,4 +9,4 @@ hound
 
 `hound` changes nothing. It runs on Macs with an Apple chip and on Linux. [More ways to get it](https://github.com/bloody-productive/bloody-productive/blob/main/hound/install.md).
 
-`hound.rb` comes from [Hound’s release](https://github.com/bloody-productive/bloody-productive/releases) as it is. [A workflow](.github/workflows/new-version.yml) looks once a day whether there’s a new one. Please report trouble [over there](https://github.com/bloody-productive/bloody-productive/issues).
+`hound.rb` comes from [Hound’s release](https://github.com/bloody-productive/bloody-productive/releases) as it is. [A workflow](.github/workflows/new-version.yml) looks every hour whether there’s a new one. Please report trouble [over there](https://github.com/bloody-productive/bloody-productive/issues).

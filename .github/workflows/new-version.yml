@@ -1,10 +1,10 @@
 # Brings Hound's newest version here by itself. Hound's own workflow couldn't write into this repo without a key that
-# somebody has to keep, so this one looks once a day. Whoever doesn't want to wait starts it by hand.
+# somebody has to keep, so this one looks every hour. Whoever doesn't want to wait starts it by hand.
 name: New version
 
 on:
   schedule:
-    - cron: "41 4 * * *"
+    - cron: "17 * * * *"
   workflow_dispatch:
 
 permissions:
